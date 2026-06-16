@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant op as Business / Partner Operator
+    participant dash as Reference Dashboard
+    participant kit as Stellar Wallets Kit<br>(Creit-Tech, client-side)
+    participant wallet as Stellar Wallet<br>(Freighter / xBull / LOBSTR / Ledger / ...)
+    participant ap as AP SEP Server
+    participant api as Bleu Corridor API
+
+    Note over op,api: Planned (T1). The kit provides the signing primitive;<br>the SEP-10 protocol flow (challenge, POST, JWT) is anchor/app-side.
+    op->>dash: open dashboard, click Connect
+    dash->>kit: init(defaultModules) + createButton
+    kit->>wallet: request connection
+    wallet-->>kit: public key (G...)
+    kit-->>dash: address
+    dash->>ap: GET SEP-10 challenge (for address)
+    ap-->>dash: challenge XDR
+    dash->>kit: signTransaction(challenge XDR)
+    kit->>wallet: request signature
+    wallet-->>kit: signed XDR
+    kit-->>dash: signed challenge
+    dash->>ap: POST signed challenge
+    ap-->>dash: SEP-10 JWT
+    dash->>api: authenticated corridor calls<br>(actions signed via the kit)

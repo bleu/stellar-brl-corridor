@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant partner as Fintech Partner
+    participant src as Source Chain<br>(Base / Ethereum / ...)
+    participant iris as Circle Iris<br>(attestation)
+    participant fwd as CctpForwarder<br>(Circle, Soroban)
+    participant mt as MessageTransmitter<br>(Circle, Soroban)
+    participant usdc as USDC on Stellar
+    participant corridor as Corridor Account<br>(Bleu business server)
+    participant payout as Outbound USDC Payout Leg<br>(SDP-pattern glue)
+
+    Note over partner,payout: CCTP V2 live on Stellar (domain 27) since 2026-05-19.<br>Bleu's inbound routing is the planned integration; no new bridge contract.
+    partner->>src: depositForBurn(USDC, dest = Stellar domain 27)
+    src->>src: burn native USDC
+    src->>iris: burn message
+    iris-->>partner: signed attestation
+    partner->>fwd: receive(attested message + hook data)
+    fwd->>mt: receive_message(attestation)
+    mt->>usdc: mint native USDC<br>(6 -> 7 decimal scale)
+    fwd->>corridor: forward minted USDC to recipient<br>(single non-custodial invocation;<br>resolves G / C / muxed address)
+    corridor->>payout: balance available for batched payout (see §1.1)

@@ -16,6 +16,8 @@
 
 An MIT-licensed BR-configured deployment of Stellar's **Anchor Platform** plus **two** mainnet-bound Soroban primitives (audit scheduled via the SDF Soroban Audit Bank, pre-mainnet) and a **testnet proof-of-concept** card-collateral smart account. The corridor wraps SEP-31 B2B receive flows with PIX semantics, carries an IOF-ready disclosure field inside SEP-38 firm quotes (anticipatory — IOF is not currently mandated for crypto/virtual-asset FX), and turns B2B2B distribution economics into on-chain `partner_transfer` events.
 
+It integrates four SCF Integration List building blocks: **Anchor Platform** and the **Stellar Disbursement Platform** batch-payout pattern (implemented here), plus **CCTP** (native USDC burn-and-mint, live on Stellar mainnet since May 2026) for inbound liquidity and the **Stellar Wallets Kit** multi-wallet connector for the reference surfaces. Anchor Platform and SDP are in this repo today; the CCTP inbound routing and Wallets Kit connector are the planned T1–T2 integration work. The per-block plan and status table are in [`docs/architecture/README.md`](docs/architecture/README.md#5-integrations).
+
 - **Brazil's PIX rail moves ~US$550B/month, and no BACEN-licensed operator runs a production SEP-31 BR anchor today.** Bleu closes that gap with a partner-anchor approach (10-candidate BACEN FX-licensed pool; offshore Stellar anchor as "or equivalent" fallback).
 - **The contract logic is portable; the operating corridor is not.** Bleu defends Stellar's LatAm position by making the corridor integration reusable.
 
